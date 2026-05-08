@@ -1,0 +1,49 @@
+﻿@* Ruta: Pages/ListaPersona.razor *@
+@page "/lista-personas" 
+@using ProyectoLogin.Models
+
+<h3>Lista de Personas</h3>
+<table class="table table-striped text-bg-dark table-warning">
+    <thead>
+        <tr>
+            <th>Imagen</th>
+            <th>Nombre Completo</th>
+            <th>Email</th>
+            <th>Domicilio</th>
+            <th>Fecha Nacimiento</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var persona in personas)
+        {
+            <tr>
+                <td><img src="@persona.RutaImagen" alt="Perfil" width="50" height="50" /></td>
+                <td>@persona.NombreCompleto</td>
+                <td>@persona.Email</td>
+                <td>@persona.Domicilio</td>
+                <td>@persona.FechaNacimiento.ToShortDateString()</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    private List<Persona> personas = new List<Persona>();
+
+    protected override void OnInitialized()
+    {
+        personas = new List<Persona>
+        {
+            new Persona { Id = 1, NombreCompleto = "Ezequiel Real", Email = "eze.real@email.com", Domicilio = "Av. Luro 340, Santa Rosa", FechaNacimiento = new DateTime(1998, 5, 12), RutaImagen = "/images/usuario-generico.png" },
+            new Persona { Id = 2, NombreCompleto = "Eduardo Elric", Email = "e.elric@email.com", Domicilio = "Coronel Gil 104, Santa Rosa", FechaNacimiento = new DateTime(2001, 10, 3), RutaImagen = "/images/usuario-generico.png" },
+            new Persona { Id = 3, NombreCompleto = "Cristóbal Johnsson", Email = "c.johnsson@email.com", Domicilio = "San Martín 1200, Santa Rosa", FechaNacimiento = new DateTime(1985, 8, 10), RutaImagen = "/images/usuario-generico.png" },
+            new Persona { Id = 4, NombreCompleto = "Marcos Simpson", Email = "m.sipmsson@email.com", Domicilio = "Av. España 90, Santa Rosa", FechaNacimiento = new DateTime(1980, 3, 22), RutaImagen = "/images/usuario-generico.png" },
+            new Persona { Id = 5, NombreCompleto = "Alba Ocaso", Email = "alba.ocaso@email.com", Domicilio = "Raúl B. Díaz 780, Santa Rosa", FechaNacimiento = new DateTime(1999, 11, 15), RutaImagen = "/images/usuario-generico.png" },
+            new Persona { Id = 6, NombreCompleto = "David M. Snake", Email = "d.snake@email.com", Domicilio = "Mendoza 321, Santa Rosa", FechaNacimiento = new DateTime(1995, 2, 28), RutaImagen = "/images/usuario-generico.png" },
+            new Persona { Id = 7, NombreCompleto = "Carlos Khorinis", Email = "c.khorinis@email.com", Domicilio = "Ameghino 450, Santa Rosa", FechaNacimiento = new DateTime(1990, 7, 14), RutaImagen = "/images/usuario-generico.png" },
+            new Persona { Id = 8, NombreCompleto = "Thorfinn Karlsefni", Email = "tkarlsefni@email.com", Domicilio = "Av. Circunvalación 1000, Santa Rosa", FechaNacimiento = new DateTime(1996, 9, 1), RutaImagen = "/images/usuario-generico.png" },
+            new Persona { Id = 9, NombreCompleto = "Shigeo Kageyama", Email = "mob.shigeo@email.com", Domicilio = "Calle Hilario Lagos 200, Santa Rosa", FechaNacimiento = new DateTime(2002, 5, 12), RutaImagen = "/images/usuario-generico.png" },
+            new Persona { Id = 10, NombreCompleto = "Esteban K. Magico", Email = "eskay@email.com", Domicilio = "Pellegrini 330, Santa Rosa", FechaNacimiento = new DateTime(1994, 12, 5), RutaImagen = "/images/usuario-generico.png" }
+        };
+    }
+}

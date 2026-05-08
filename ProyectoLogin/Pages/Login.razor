@@ -1,0 +1,47 @@
+﻿@* Ruta: Pages/Login.razor *@
+@page "/login"
+<h3 class="d-flex">Control de Acceso</h3>
+<div class="d-flex justify-content-center align-items-center vh-300">
+<div class="row p-sm-0">
+        <div class="w-100 card shadow p-4 mt-5">
+        <div class="mb-3">
+            <label>Usuario:</label>
+            <input class="form-control" @bind="usuario" placeholder="Ingrese usuario" /> 
+        </div>
+        <div class="mb-3">
+            <label>Contraseña:</label>
+            <input type="password" class="form-control" @bind="contrasena" placeholder="Ingrese contraseña" /> 
+        </div>
+        
+        <button class="btn btn-dark" @onclick="VerificarLogin">Ingresar</button> 
+
+        @if (!string.IsNullOrEmpty(mensaje))
+        {
+            <div class="alert mt-3 @claseAlerta">
+                @mensaje 
+            </div>
+        }
+    </div>
+</div>
+</div>
+@code {
+    private string usuario = string.Empty;
+    private string contrasena = string.Empty;
+    private string mensaje = string.Empty;
+    private string claseAlerta = string.Empty;
+
+    private void VerificarLogin()
+    {
+        // Validación estricta requerida por la consigna 
+        if (usuario == "alumno" && contrasena == "1234") 
+        {
+            mensaje = "¡Acceso concedido!"; 
+            claseAlerta = "alert-success";
+        }
+        else
+        {
+            mensaje = "Usuario o contraseña incorrectos."; 
+            claseAlerta = "alert-danger";
+        }
+    }
+}

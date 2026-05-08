@@ -1,0 +1,15 @@
+﻿@* Ruta: Pages/Home.razor *@
+@page "/"
+
+<PageTitle>Home</PageTitle>
+<h1>Página Principal</h1>
+
+@* Instanciamos el componente reutilizable pasando el parámetro Nombre *@
+<div class="container">
+    <div class="list-group">
+        <div class="list-group-item"> <Saludo Nombre="Carlos" /> </div>
+        <div class="list-group-item"> <Saludo Nombre="Mar" /> </div>
+        <div class="list-group-item"> <Saludo Nombre="Jorge" /> </div>
+        <div class="list-group-item"> <Saludo Nombre="Pedro" /> </div>
+    </div>
+</div>

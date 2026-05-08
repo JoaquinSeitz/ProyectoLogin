@@ -1,0 +1,9 @@
+﻿@* Ruta: Components/Saludo.razor *@
+
+<h4>Bienvenido al sistema, @Nombre</h4>
+
+@code {
+    // Declaramos el parámetro que recibiremos desde afuera
+    [Parameter]
+    public string Nombre { get; set; } = string.Empty;
+}
